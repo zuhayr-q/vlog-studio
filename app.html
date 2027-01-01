@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Vlog Studio</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232a2a2a'/%3E%3Cpath d='M12 9.5v13l10-6.5z' fill='%23f2f2f2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/app.css">
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<svg hidden>
+  <symbol id="i-back" viewBox="0 0 20 20"><path d="M12 4.5 6.5 10l5.500 5.500"/></symbol>
+  <symbol id="i-go" viewBox="0 0 20 20"><path d="m8 4.500 5.500 5.500L8 15.500"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 20 20"><path d="M7.500 4 4 7.500 7.500 11M4.500 7.500H12a4 4 0 0 1 0 8H8.500"/></symbol>
+  <symbol id="i-redo" viewBox="0 0 20 20"><path d="M12.500 4 16 7.500 12.500 11M15.500 7.500H8a4 4 0 0 0 0 8h3.500"/></symbol>
+  <symbol id="i-play" viewBox="0 0 20 20"><path class="fill" d="M6.500 4.200v11.600L16 10z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 20 20"><path class="fill" d="M5.500 4.500h3v11h-3zM11.500 4.500h3v11h-3z"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 20 20"><path d="M5.500 5v10M14.500 5l-6 5 6 5z"/></symbol>
+  <symbol id="i-next" viewBox="0 0 20 20"><path d="M14.500 5v10M5.500 5l6 5-6 5z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 20 20"><path d="m4.500 10.500 3.500 3.500 7.500-8"/></symbol>
+  <symbol id="i-x" viewBox="0 0 20 20"><path d="m5.500 5.500 9 9M14.500 5.500l-9 9"/></symbol>
+  <symbol id="i-film" viewBox="0 0 20 20"><rect x="3" y="4.500" width="14" height="11" rx="2"/><path d="M8.500 7.800v4.400l3.600-2.200z"/></symbol>
+  <symbol id="i-color" viewBox="0 0 20 20"><circle cx="10" cy="10" r="6.500"/><path class="fill" d="M10 3.500a6.500 6.500 0 0 1 0 13z"/></symbol>
+  <symbol id="i-cut" viewBox="0 0 20 20"><circle cx="5.500" cy="5.800" r="2.200"/><circle cx="5.500" cy="14.200" r="2.200"/><path d="M7.400 7 16 13.500M7.400 13 16 6.500"/></symbol>
+  <symbol id="i-add" viewBox="0 0 20 20"><rect x="3.500" y="3.500" width="13" height="13" rx="3.500"/><path d="M10 7v6M7 10h6"/></symbol>
+  <symbol id="i-out" viewBox="0 0 20 20"><path d="M10 12.500v-9M6.500 6.500 10 3l3.500 3.500M4 11.500v3a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-3"/></symbol>
+  <symbol id="i-star" viewBox="0 0 20 20"><path class="fill" d="m10 2.800 2.200 4.600 5 .7-3.600 3.500.9 5-4.500-2.400-4.500 2.400.9-5L2.800 8.100l5-.7z"/></symbol>
+  <symbol id="i-up" viewBox="0 0 20 20"><path d="M3.500 8v4h2.500l3.500 3V5L6 8zM14.500 13.500v-7M12 9l2.500-2.500L17 9"/></symbol>
+  <symbol id="i-down" viewBox="0 0 20 20"><path d="M3.500 8v4h2.500l3.500 3V5L6 8zM14.500 6.500v7M12 11l2.500 2.500L17 11"/></symbol>
+  <symbol id="i-text" viewBox="0 0 20 20"><path d="M4.500 6V4.500h11V6M10 4.500v11M8 15.500h4"/></symbol>
+  <symbol id="i-note" viewBox="0 0 20 20"><path d="M8 14.500V5l7.500-1.500V13"/><circle cx="6" cy="14.500" r="2"/><circle cx="13.500" cy="13" r="2"/></symbol>
+  <symbol id="i-zoom" viewBox="0 0 20 20"><circle cx="9" cy="9" r="5"/><path d="m13 13 3.500 3.500"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 20 20"><path d="M10 3.500 17 16H3zM10 8.500v3.500M10 14v.100"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 20 20"><path d="M2.500 10S5 5 10 5s7.500 5 7.500 5-2.500 5-7.500 5-7.500-5-7.500-5z"/><circle cx="10" cy="10" r="2"/></symbol>
+  <symbol id="i-cc" viewBox="0 0 20 20"><rect x="2.500" y="4.500" width="15" height="11" rx="2.500"/><path d="M5.500 12.500h4M12 12.500h2.500M5.500 9.500h2M10 9.500h4.500"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 20 20"><path d="m4 16 .8-3.500L13 4.300a1.500 1.500 0 0 1 2.100 0l.6.6a1.500 1.500 0 0 1 0 2.100L7.500 15.200zM11.500 5.800l2.700 2.700"/></symbol>
+  <symbol id="i-grip" viewBox="0 0 20 20"><path d="M5 7.500h10M5 12.500h10"/></symbol>
+  <symbol id="i-earlier" viewBox="0 0 20 20"><path d="m5 12.500 5-5 5 5"/></symbol>
+  <symbol id="i-later" viewBox="0 0 20 20"><path d="m5 7.500 5 5 5-5"/></symbol>
+</svg>
+
+<main id="home" hidden>
+  <div class="home">
+    <div class="homehead"><h1>Vlog Studio</h1><button id="choose" class="btn">Open a video…</button></div>
+    <p id="homeError" class="error" role="alert"></p>
+    <div id="resume"></div>
+    <section id="folder" hidden><h2>New in your vlogs folder</h2><div id="suggested"></div></section>
+    <section id="recent" hidden><h2>Recent</h2><ul id="projects"></ul></section>
+    <p class="dim foot">Your original videos are never changed. Everything stays on this Mac, unless you ask for an idea in Create: that sends the words spoken and your list of edits to Claude.</p>
+  </div>
+</main>
+
+<div id="studio" hidden>
+  <header>
+    <button id="toHome" class="icon" title="All videos" aria-label="All videos"><svg><use href="#i-back"/></svg></button>
+    <div class="title"><h1 id="name"></h1><span id="saved" role="status"></span></div>
+    <span class="grow"></span>
+    <span id="badge" role="status" hidden></span>
+    <span class="grow"></span>
+    <span id="length" title="How long the video was, and how long it is with your cuts"></span>
+    <button id="findBtn" class="icon" title="Find words people say (F)" aria-label="Find words people say" aria-pressed="false"><svg><use href="#i-zoom"/></svg></button>
+    <span class="pair">
+      <button id="undo" class="icon" title="Undo (⌘Z)" aria-label="Undo"><svg><use href="#i-undo"/></svg></button>
+      <button id="redo" class="icon" title="Redo (⇧⌘Z)" aria-label="Redo"><svg><use href="#i-redo"/></svg></button>
+    </span>
+  </header>
+
+  <section id="stage" aria-label="Video">
+    <div id="frame">
+      <video id="va" playsinline preload="auto" tabindex="-1"></video>
+      <video id="vb" playsinline preload="auto" tabindex="-1"></video>
+      <canvas id="view"></canvas>
+      <canvas id="gfx" aria-hidden="true"></canvas>
+      <div id="grab" hidden></div>
+      <canvas id="capt" aria-hidden="true"></canvas>
+      <div id="split" role="slider" tabindex="0" aria-label="Before and after line" aria-valuemin="0" aria-valuemax="100" hidden><i></i><b class="l">Original</b><b class="r">Your color</b></div>
+      <div id="wait" hidden><h2 id="waitMsg"></h2><div class="bar"><i></i></div><p class="dim" id="waitNote"></p><button class="btn" id="waitBtn"></button></div>
+    </div>
+  </section>
+
+  <aside id="panel" aria-label="Tools">
+    <div id="tabs" role="tablist" aria-label="Steps">
+      <button role="tab" id="tabColor" aria-controls="paneColor"><svg><use href="#i-color"/></svg><b>Color</b><small></small></button>
+      <button role="tab" id="tabEdits" aria-controls="paneEdits"><svg><use href="#i-cut"/></svg><b>Edits</b><small></small></button>
+      <button role="tab" id="tabCreate" aria-controls="paneCreate"><svg><use href="#i-add"/></svg><b>Create</b><small></small></button>
+      <button role="tab" id="tabExport" aria-controls="paneExport"><svg><use href="#i-out"/></svg><b>Export</b><small></small></button>
+    </div>
+    <div id="notes">
+      <div id="unsaved" class="note bad" role="status" hidden><svg><use href="#i-warn"/></svg><span></span></div>
+      <div id="other" class="note" role="status" hidden><svg><use href="#i-lock"/></svg><span></span><button id="editHere" class="btn small">Edit here</button></div>
+      <div id="sure" class="note bad" role="alert" hidden><svg><use href="#i-warn"/></svg><span></span><span class="pair"><button id="sureNo" class="btn small">Don't use it</button><button id="sureYes" class="btn small">Yes, it's this one</button></span></div>
+      <div id="lost" class="note bad" role="status" hidden><svg><use href="#i-warn"/></svg><span>I can't find the original video. You can keep editing, but exporting needs it.</span><button id="findIt" class="btn small">Find it…</button></div>
+      <div id="kept" class="note" role="status" hidden><svg><use href="#i-warn"/></svg><span>This browser has older changes that were never saved.</span><span class="pair"><button id="keptNo" class="btn small">Discard</button><button id="keptYes" class="btn small">Bring back</button></span></div>
+      <div id="working" class="note" role="status" hidden><svg><use href="#i-film"/></svg><span id="workMsg"></span><button id="workBtn" class="btn small"></button><div class="bar"><i></i></div></div>
+    </div>
+
+    <div id="paneColor" class="pane" role="tabpanel" aria-labelledby="tabColor" hidden>
+      <h2 id="lookName"></h2>
+      <p id="lookWhy" class="dim"></p>
+      <div id="darkTip" class="tip" hidden></div>
+      <div id="judge" class="judge" role="group" aria-label="Frame to judge by"></div>
+      <div class="seg stick" role="radiogroup" aria-label="What the color applies to">
+        <button role="radio" id="scopeAll">Whole video</button><button role="radio" id="scopeShot">Only this shot</button>
+      </div>
+      <p id="scopeNote" class="dim" hidden></p>
+      <h3 class="lab" id="looksLab">Made for this video</h3>
+      <div id="looks" class="looks"></div>
+      <h3 class="lab">More looks</h3>
+      <div id="moreLooks" class="looks"></div>
+      <details id="fine"><summary>Fine-tune<svg><use href="#i-go"/></svg></summary><div id="sliders"></div></details>
+    </div>
+
+    <div id="paneEdits" class="pane" role="tabpanel" aria-labelledby="tabEdits" hidden></div>
+
+    <div id="paneCreate" class="pane" role="tabpanel" aria-labelledby="tabCreate" hidden>
+      <div id="asking">
+        <h2><label for="wish" id="wishLabel">Tell me what you want</label></h2>
+        <form id="make">
+          <textarea id="wish" rows="2" maxlength="2000" placeholder="A big gold 27 when I blow out the candles"></textarea>
+          <div class="row">
+            <button type="button" id="atChip" class="chip" title="The moment you mean by &quot;here&quot;. Click to leave it out."></button>
+            <button id="makeBtn" class="btn primary small">Make it</button>
+          </div>
+        </form>
+        <p class="dim priv">Sends your request, the words spoken and your list of edits to Claude. Never the video or audio.</p>
+        <div id="making" class="prop" role="status" hidden><b id="makingMsg"></b><div class="bar wait"><i></i></div><button id="makingStop" class="btn small" type="button">Cancel</button></div>
+        <section id="idea" class="prop" aria-label="Suggested change" hidden></section>
+        <div id="examples" class="chips" role="group" aria-label="Ideas to try"></div>
+      </div>
+      <section id="editor" aria-label="Settings" hidden></section>
+      <section id="shelf">
+        <button id="capOpen" class="capbar" type="button"></button>
+        <div id="under" class="seg under" role="tablist" aria-label="Add by hand">
+          <button role="tab" id="underAdd" type="button">Animations</button><button role="tab" id="underMontages" type="button">Montages</button><button role="tab" id="underMusic" type="button">Music</button>
+        </div>
+        <div id="shelfAdd"><div id="graphics"></div><p id="addHint" class="dim"></p><div id="gallery"></div></div>
+        <div id="shelfMontages" hidden><div id="montages"></div><div id="newMontage" class="finish small"></div></div>
+        <div id="shelfMusic" hidden><div id="tunes"></div><p id="musicHint" class="dim"></p><div id="songs" class="makes"></div></div>
+      </section>
+    </div>
+
+    <div id="paneExport" class="pane" role="tabpanel" aria-labelledby="tabExport" hidden></div>
+    <div id="paneCaptions" class="pane" role="region" aria-label="Captions" hidden></div>
+    <div id="paneWords" class="pane" role="region" aria-label="Find words" hidden></div>
+    <div id="dock"></div>
+  </aside>
+
+  <section id="bottom" aria-label="Timeline">
+    <div id="transport">
+      <button id="prev" class="icon" title="Previous idea (↑)" aria-label="Previous idea"><svg><use href="#i-prev"/></svg></button>
+      <button id="play" class="icon play" title="Play or pause (Space)" aria-label="Play"><svg><use href="#i-play"/></svg></button>
+      <button id="next" class="icon" title="Next idea (↓)" aria-label="Next idea"><svg><use href="#i-next"/></svg></button>
+      <span id="clock"></span>
+      <label class="check"><input type="checkbox" id="skipCuts" checked><span>Play without cuts</span></label>
+      <span class="grow"></span>
+      <button id="markIn" class="btn small"><svg><use href="#i-cut"/></svg><span>Start a cut</span><kbd>I</kbd></button>
+      <label class="zoom" title="Timeline zoom"><span aria-hidden="true">Zoom</span><input type="range" id="zoom" min="0" max="100" value="35" aria-label="Timeline zoom"></label>
+      <button id="keysBtn" class="btn small" aria-expanded="false" aria-controls="keys">Help</button>
+    </div>
+    <div id="track">
+      <div class="lanes" aria-hidden="true"><span class="l-marks">Ideas</span><span class="l-pic">Video</span><span class="l-wave">Sound</span><span class="l-gfx">Added</span></div>
+      <div id="detail" role="slider" tabindex="0" aria-label="Playhead" aria-valuemin="0"><canvas></canvas><div id="marks"></div><button id="gfxNone" tabindex="-1" type="button">Titles, confetti and music show up here</button><div class="head"></div></div>
+      <div id="overview" aria-hidden="true"><canvas></canvas><div class="window"></div><div class="head"></div></div>
+    </div>
+    <div id="legend" aria-hidden="true"><span><svg><use href="#i-cut"/></svg>Cut</span><span><svg><use href="#i-up"/></svg>Sound</span><span><svg><use href="#i-color"/></svg>Color</span><span><svg><use href="#i-star"/></svg>Best moment</span><span class="grow"></span><span><i class="k-yes"></i>Done</span><span><i class="k-todo"></i>To decide</span><span><i class="k-no"></i>Skipped</span></div>
+    <div id="keys" hidden></div>
+  </section>
+</div>
+<div id="toast" role="status"></div>
+</body>
+</html>
